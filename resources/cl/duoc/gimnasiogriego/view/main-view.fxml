@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.gimnasiogriego.controller.MainController"
+            prefWidth="980" prefHeight="540"
+            style="-fx-background-color: #f4f4f4;">
+
+    <top>
+        <VBox style="-fx-padding: 14 16 6 16;">
+            <Label text="Gimnasio Griego — Registro de socios"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1f2328;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="16">
+            <padding><Insets top="8" right="16" bottom="10" left="16"/></padding>
+
+            <!-- Formulario izquierdo -->
+            <VBox spacing="10" prefWidth="310">
+                <Label text="Datos del socio" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+
+                <GridPane hgap="10" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="105"/>
+                        <ColumnConstraints prefWidth="195"/>
+                    </columnConstraints>
+
+                    <Label text="Plan" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbPlan" promptText="Seleccione" prefWidth="195"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="RUT" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRut" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Edad (años)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEdad" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <Label text="Datos de musculación" style="-fx-font-size: 12px; -fx-text-fill: #333333;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="105"/>
+                        <ColumnConstraints prefWidth="195"/>
+                    </columnConstraints>
+
+                    <Label text="Objetivo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtObjetivo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkEntrenador" text="Entrenador personal (+40%)"/>
+
+                <Separator/>
+
+                <Label text="Datos de clases grupales" style="-fx-font-size: 12px; -fx-text-fill: #333333;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="105"/>
+                        <ColumnConstraints prefWidth="195"/>
+                    </columnConstraints>
+
+                    <Label text="Disciplina" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtDisciplina" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Clases / sem" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtClasesSemanales" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnGuardar" text="Registrar" onAction="#onGuardar" prefWidth="135"
+                            style="-fx-base: #9ecae1;"/>
+                    <Button fx:id="btnCancelarEdicion" text="Cancelar edición" onAction="#onCancelarEdicion"
+                            disable="true" prefWidth="125"/>
+                </HBox>
+            </VBox>
+
+            <!-- Tabla derecha -->
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <TableView fx:id="tblSocios" VBox.vgrow="ALWAYS">
+                    <placeholder>
+                        <Label text="No hay socios para mostrar."/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                        <TableColumn fx:id="colPlan" text="Plan" prefWidth="110"/>
+                        <TableColumn fx:id="colRut" text="RUT" prefWidth="95"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="130"/>
+                        <TableColumn fx:id="colEdad" text="Edad" prefWidth="50"/>
+                        <TableColumn fx:id="colCuota" text="Cuota mensual" prefWidth="95"/>
+                        <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="145"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="8">
+                    <Button text="Editar" onAction="#onEditar"/>
+                    <Button text="Eliminar" onAction="#onEliminar"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-padding: 6 16 10 16;">
+            <Label fx:id="lblEstado" text="Listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
